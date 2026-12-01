@@ -1,0 +1,80 @@
+/* ==UserStyle==
+@name         Confluence Cloud – compact
+@namespace    https://github.com/ingo/confluence-cloud-compact
+@version      1.0.0
+@description  Fewer icons, tighter spacing and one header row for Confluence Cloud. Uses data-testid hooks, which are more stable than Atlassian's hashed class names.
+@author       ingo
+@license      MIT
+@homepageURL  https://github.com/ingo/confluence-cloud-compact
+@updateURL    https://raw.githubusercontent.com/ingo/confluence-cloud-compact/main/confluence-cloud-compact.user.css
+@downloadURL  https://raw.githubusercontent.com/ingo/confluence-cloud-compact/main/confluence-cloud-compact.user.css
+@preprocessor default
+==/UserStyle== */
+@-moz-document regexp("https://[^/]+\\.atlassian\\.net/wiki/.*") {
+
+  /* --- Remove promo / awareness clutter (Rovo is left alone; see README) --- */
+  [data-testid="edition-awareness"],           /* upgrade nudges          */
+  [data-testid="quick-find-connect-apps-pill"],/* connect-apps pill       */
+  [data-testid="byline-listen"],               /* "Listen"                */
+  [data-testid="view-page-byline-reactions-wrapper"], /* "Add a reaction" */
+  [data-testid="auto-conversion-byline"],
+  [data-testid="space-apps-link-icon"] { display: none !important; }
+
+  /* --- Fewer icons --- */
+  [data-testid="emoji-title"] { display: none !important; }         /* emoji before page title */
+  [data-testid="page-tree-container"] [data-testid^="image-emoji"],
+  [data-testid="page-tree-container"] [data-testid="emoji-wrapper"],
+  [data-testid="page-tree-container"] [data-testid^="content-tree-icon"] { display: none !important; }
+  [data-testid="content-type-icon-page"] { display: none !important; } /* icons in label lists */
+  /* Pages without an emoji keep a 24px icon box; hiding only the icon left a
+     blank gap that made sibling indents uneven. Hide the box itself. */
+  [data-testid="page-tree-container"] span:has(> [data-testid^="content-tree-icon"]) { display: none !important; }
+
+  /* --- Smart-link icons (untested: adapted from a 2024 userstyle; check it on a page with Jira/page link chips) --- */
+  [data-testid="inline-card-icon-and-title"] img,
+  [data-testid="inline-card-icon-and-title"] svg,
+  [data-testid="inline-card-icon-and-title"] [data-testid$="icon"] { display: none !important; }
+  [data-testid="inline-card-icon-and-title"] { word-break: break-word; }
+
+  /* --- Compact page tree: 32px rows -> 27px, 14px text -> 13px --- */
+  [data-testid="page-tree-container"] [data-testid="page-tree-item"] {
+    font-size: 13px !important; line-height: 18px !important; min-height: 0 !important; height: 27px !important;
+  }
+  [data-testid="page-tree-container"] [data-testid="page-tree-item"] * { font-size: 13px !important; line-height: 18px !important; }
+  [data-testid="page-tree-container"] [data-testid="page-tree-item"] > div { height: 27px !important; padding: 0 !important; }
+
+  /* --- One header row instead of two ---
+     A Forge app banner (56px iframe, e.g. "Subspace navigation") and the page
+     actions (Updated / Edit / Share, a fixed 56px bar) used to stack. Take the
+     banner out of flow, put it on the left and park the actions bar on the right.
+     The 480px is the actions bar's width; widen it if Share gets clipped. */
+  [data-testid="forge-page-banner-wrapper"] { height: 0 !important; position: relative !important; z-index: 5; }
+  [data-testid="forge-page-banner-wrapper"] [data-testid="hosted-resources-iframe-container"] {
+    position: absolute !important; top: 0; left: 0; width: calc(100% - 480px) !important;
+  }
+  [data-testid="content-header-container"] {
+    left: auto !important; right: 0 !important; width: 480px !important; justify-content: flex-end !important;
+  }
+  [data-testid="object-header-breadcrumbs-container"] { display: none !important; } /* empty, ate the space */
+  /* The bar is fixed, so content needs 56px clearance; the default also added a 72px gap above the title. */
+  [data-testid="content-container-component"] { padding-top: 56px !important; }
+  [data-testid="title-text"] { margin-top: 22px !important; }
+  /* The banner draws its own rule inside the iframe; continue it under the actions. */
+  [data-testid="content-header-container"] { box-shadow: inset 0 -1px 0 var(--ds-border, #0B120E24) !important; }
+
+  /* --- Compact page body --- */
+  [data-testid="pageContentRendererTestId"] { font-size: 13px !important; line-height: 1.45 !important; }
+  [data-testid="pageContentRendererTestId"] p,
+  [data-testid="pageContentRendererTestId"] li { margin-top: 4px !important; }
+  [data-testid="pageContentRendererTestId"] td,
+  [data-testid="pageContentRendererTestId"] th { padding: 3px 6px !important; }
+  [data-testid="title-text"] { font-size: 24px !important; line-height: 1.2 !important; }
+
+  /* --- Faster feel: no animations --- */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
