@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.0.1
+
+- **Tree alignment:** the page tree moves 14px left so root chevrons line up with the "Content" section icon above it. Child indents are unchanged.
+- **Header line:** the rule under the page actions (Updated / Edit / Share) now shows, so the line runs across the full header. It was hidden behind the bar's white background.
+
+## 1.0.0
+
+First publish.
+
+### Clutter removed
+- Upgrade nudges, the connect-apps pill, "Listen" and "Add a reaction" are hidden.
+- The Rovo buttons are left visible.
+
+### Fewer icons
+- No emoji before page titles, in the page tree or in label lists.
+- No page-type icons in the tree; the empty 24px icon box is hidden too, which fixes uneven indents.
+- Smart-link icons are hidden (untested).
+
+### Page tree
+- Rows are 27px high (was 32px).
+- Text is 13px (was 14px).
+
+### Header
+- A Forge app banner (for example "Subspace navigation") and the Updated / Edit / Share bar share one row instead of stacking.
+- The empty breadcrumbs container is hidden.
+- The gap above the title is 22px (was 72px), with 56px of clearance for the fixed bar.
+
+### Page body
+- Body text is 13px with tighter paragraph and table spacing.
+- The title is 24px.
+- Animations and transitions are off.
