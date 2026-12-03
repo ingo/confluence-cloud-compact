@@ -1,6 +1,6 @@
 # Confluence Cloud – compact
 
-A [Stylus](https://add0n.com/stylus.html) userstyle that makes Confluence Cloud denser and quieter, closer to the old Data Center look.
+A [Stylus](https://add0n.com/stylus.html) userstyle that makes Confluence Cloud denser and quieter, closer to the old Data Center look, and tightens the Jira Cloud issue details pane.
 
 **[Install](https://raw.githubusercontent.com/ingo/confluence-cloud-compact/main/confluence-cloud-compact.user.css)** (needs the Stylus extension; click Install on the page that opens). Stylus checks this URL for updates.
 
@@ -11,6 +11,8 @@ A [Stylus](https://add0n.com/stylus.html) userstyle that makes Confluence Cloud 
 - Compact page tree: 27px rows (down from 32px), 13px text, even indents.
 - One header row: a Forge app banner (for example "Subspace navigation") and the Updated / Edit / Share bar share a line, and the 72px gap above the title is gone.
 - Tighter body text and table cells, and animations turned off.
+
+**Jira (issue view):** the details pane puts each field's label and value on one line instead of stacking them, which cuts its height by about a third. Matches `/browse/`, `/jira/` and `/issues/`.
 
 It leaves the Rovo buttons alone. To hide them, add `[data-testid="app-navigation-ai-mate"], [data-testid="platform-ai-button"] { display: none !important; }`.
 

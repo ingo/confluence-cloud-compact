@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- **Jira issue details pane:** each field's label and value now sit on one line instead of stacked, with the 12px gap between fields removed. Fields average 38px high (59px before), and single-line ones are 32px. Long labels wrap between words, and long values such as user names truncate sooner because the value column is narrower.
+- The hover-only "pin field" icon in Jira field labels is hidden, since it used up label width.
+- Animations are off in Jira too.
+- Applies to `/browse/`, `/jira/` and `/issues/` on `*.atlassian.net`. The Confluence rules are unchanged.
+
 ## 1.0.1
 
 - **Tree alignment:** the page tree moves 14px left so root chevrons line up with the "Content" section icon above it. Child indents are unchanged.

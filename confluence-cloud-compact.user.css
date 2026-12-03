@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name         Confluence Cloud – compact
 @namespace    https://github.com/ingo/confluence-cloud-compact
-@version      1.0.1
-@description  Fewer icons, tighter spacing and one header row for Confluence Cloud. Uses data-testid hooks, which are more stable than Atlassian's hashed class names.
+@version      1.1.0
+@description  Fewer icons, tighter spacing and one header row for Confluence Cloud, plus a compact Jira issue details pane. Uses data-testid hooks, which are more stable than Atlassian's hashed class names.
 @author       ingo
 @license      MIT
 @homepageURL  https://github.com/ingo/confluence-cloud-compact
@@ -72,6 +72,37 @@
   [data-testid="pageContentRendererTestId"] td,
   [data-testid="pageContentRendererTestId"] th { padding: 3px 6px !important; }
   [data-testid="title-text"] { font-size: 24px !important; line-height: 1.2 !important; }
+
+  /* --- Faster feel: no animations --- */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ===================== Jira Cloud (issue view) ===================== */
+@-moz-document regexp("https://[^/]+\\.atlassian\\.net/(browse|jira|issues)/.*") {
+
+  /* --- Details pane: label and value on one line ---
+     Each field is a wrapping flex row, so the label sat above its value with a
+     12px gap, about 59px per field. Make it two columns and drop the gap. The
+     rows are found through the label (heading), whose data-testid has a
+     per-field suffix. Long labels still wrap, but only between words. */
+  div:has(> [data-testid^="issue-field-heading-styled-field-heading."]) {
+    flex-wrap: nowrap !important; column-gap: 6px !important; margin-bottom: 0 !important; align-items: flex-start !important;
+  }
+  [data-testid^="issue-field-heading-styled-field-heading."] {
+    flex: 0 0 118px !important; width: 118px !important; min-width: 0 !important;
+  }
+  [data-testid^="issue-field-heading-styled-field-heading."] > div { padding-top: 3px !important; padding-bottom: 3px !important; position: relative; }
+  [data-testid^="issue-field-heading-styled-field-heading."] span {
+    overflow-wrap: normal !important; word-break: normal !important; white-space: normal !important;
+  }
+  /* The hover-only "pin field" icon was taking label width. */
+  [data-testid^="issue-field-heading-styled-field-heading."] [data-testid^="issue-field-pin"] { display: none !important; }
+  [data-testid^="issue-field-heading-styled-field-heading."] ~ div { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
 
   /* --- Faster feel: no animations --- */
   *, *::before, *::after {
