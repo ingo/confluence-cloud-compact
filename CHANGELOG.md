@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- **Jira left sidebar:** removed the 1.1.1 padding rule. It matched several nested wrappers, stripped padding from all of them and pushed the root icons off the left edge. The sidebar is back to Jira's own layout, where root icons line up with the top-left sidebar toggle.
+
 ## 1.1.1
 
-- **Jira left sidebar:** root rows (Spaces, Filters, Dashboards and so on) are now flush left at x=0. The 12px step per nested level is unchanged, so spaces sit at 12px and boards at 24px.
+- Jira left sidebar: tried removing the nav's left padding (superseded by 1.1.2).
 
 ## 1.1.0
 
