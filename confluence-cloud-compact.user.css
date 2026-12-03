@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Confluence Cloud – compact
 @namespace    https://github.com/ingo/confluence-cloud-compact
-@version      1.1.0
+@version      1.1.1
 @description  Fewer icons, tighter spacing and one header row for Confluence Cloud, plus a compact Jira issue details pane. Uses data-testid hooks, which are more stable than Atlassian's hashed class names.
 @author       ingo
 @license      MIT
@@ -103,6 +103,11 @@
   /* The hover-only "pin field" icon was taking label width. */
   [data-testid^="issue-field-heading-styled-field-heading."] [data-testid^="issue-field-pin"] { display: none !important; }
   [data-testid^="issue-field-heading-styled-field-heading."] ~ div { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+
+  /* --- Left sidebar: root rows flush left ---
+     The nav list has 12px of left padding, so root rows (Spaces, Filters, ...) started at x=12
+     and each nested level stepped in 12px more. Drop the padding; the steps stay as they were. */
+  [data-testid="page-layout.sidebar"] div:has([data-testid="gsn-for-you"]) { padding-left: 0 !important; }
 
   /* --- Faster feel: no animations --- */
   *, *::before, *::after {

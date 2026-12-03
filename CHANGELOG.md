@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- **Jira left sidebar:** root rows (Spaces, Filters, Dashboards and so on) are now flush left at x=0. The 12px step per nested level is unchanged, so spaces sit at 12px and boards at 24px.
+
 ## 1.1.0
 
 - **Jira issue details pane:** each field's label and value now sit on one line instead of stacked, with the 12px gap between fields removed. Fields average 38px high (59px before), and single-line ones are 32px. Long labels wrap between words, and long values such as user names truncate sooner because the value column is narrower.
